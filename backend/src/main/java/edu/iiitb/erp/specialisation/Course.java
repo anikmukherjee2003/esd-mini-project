@@ -13,6 +13,7 @@ public class Course {
     @ManyToOne(fetch = FetchType.LAZY) @JoinColumn(name = "specialisation_id") private Specialisation specialisation;
     protected Course() {}
     public Course(String code, String title, Specialisation specialisation) { this.code = code; this.title = title; this.specialisation = specialisation; }
+    public void setSpecialisation(Specialisation specialisation) { this.specialisation = specialisation; }
     public Long getId() { return id; }
     public String getCode() { return code; }
     public String getTitle() { return title; }
