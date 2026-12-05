@@ -10,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/specialisations")
-@CrossOrigin(origins = "http://localhost:5173")
 public class SpecialisationController {
     private final SpecialisationRepository specialisations;
     private final CourseRepository courses;
