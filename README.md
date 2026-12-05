@@ -45,4 +45,3 @@ Duplicate names are rejected without regard to case. Names are required and limi
 
 `database/schema.sql` gives the relational schema based on the supplied Academic-ERP reference. `specialisation_course` is the many-to-many join table between courses and specialisations. The join table's foreign key restricts deleting a specialisation that still has registered courses, matching the API's conflict response. On startup, existing H2 databases are migrated from the earlier direct `courses.specialisation_id` relationship so their course assignments are preserved. The old column is left in place on upgraded databases but is no longer used by the application.
 
-The single-file database design deliverable, including the conceptual model, logical mapping, and SQL examples, is [`database/course-specialisation-database-design.pdf`](database/course-specialisation-database-design.pdf).
