@@ -2,6 +2,13 @@
 
 A full-stack Spring Boot and React implementation of **2.1 Course Specialisation CRUD**. Admin users can create, read, update, and delete specialisations. Selecting a specialisation displays its registered courses.
 
+## What the application does
+
+- Displays the course specialisation catalogue and the courses linked to each specialisation.
+- Lets Admin users create, edit, and delete specialisations; deletion is blocked while courses are assigned.
+- Uses Google sign-in to distinguish Admin users from read-only Normal Users.
+- Stores catalogue data in H2, with a file-backed database for regular local runs and an in-memory database for the OAuth demo script.
+
 ## Run locally
 
 Requirements: Java 17+, Maven 3.9+, and Node.js 20.19+ or 22.12+. A Google OAuth Web client is required for sign-in.
@@ -44,10 +51,29 @@ Duplicate specialisation names are rejected without regard to case. Names are re
 
 ## Database design
 
+The database design document is available in [`Database_Design_MT2026007.pdf`](./Database_Design_MT2026007.pdf). The executable SQL schema is in [`database/schema.sql`](./database/schema.sql).
+
+The schema defines three tables:
+
+- `course_specialisations` stores each specialisation's unique name and optional description.
+- `courses` stores each course's unique code and title.
+- `specialisation_course` links courses to specialisations. Its composite primary key prevents duplicate links; foreign keys protect specialisations with assigned courses and clean up links when a course is deleted.
+
+The backend maps these tables to JPA entities and uses H2. The default configuration stores data under `backend/data/`; the OAuth demo script uses a fresh in-memory database instead.
 
 ## Architecture, verification, and demo
 
 React UI -> REST controllers -> transactional service/repositories -> JPA entities -> H2. Google OAuth assigns `ADMIN` to addresses listed in `ADMIN_EMAILS`; other signed-in accounts receive `USER`. Writes require Admin, while both roles can read the catalogue.
+
+## Project structure
+
+```text
+backend/      Spring Boot REST API, security, persistence, and tests
+database/     SQL schema and sample-data scripts
+frontend/     React and Vite application
+Database_Design_MT2026007.pdf
+              Database design document
+```
 
 Run backend integration tests and build the frontend:
 
